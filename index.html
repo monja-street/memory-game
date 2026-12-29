@@ -2,10 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>神経衰弱</title>
-  <link rel="icon" href="icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+
 <style>
   body {
     font-family: sans-serif;
@@ -34,8 +35,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: "Apple Color Emoji", -apple-system, BlinkMacSystemFont,
+                 "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 2.2rem;
-    color: transparent;
+    color: #000;                /* ← ここを変更 */
     cursor: pointer;
     user-select: none;
     transition: transform 0.2s, background-color 0.2s;
@@ -43,7 +46,7 @@
   }
   .card.flipped, .card.matched {
     background-color: #ffffff;
-    color: #000000;
+    color: #000;
     transform: rotateY(180deg);
   }
   .card.matched {
@@ -65,13 +68,13 @@
 </head>
 <body>
 
-  <h1>神経衰弱</h1>
-  <div id="stats">めくった回数: <span id="moves">0</span>回</div>
-  <div id="board"></div>
-  <button onclick="initGame()">最初からやり直す</button>
+<h1>神経衰弱</h1>
+<div id="stats">めくった回数: <span id="moves">0</span>回</div>
+<div id="board"></div>
+<button onclick="initGame()">最初からやり直す</button>
 
 <script>
-  const emojis = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼'];
+  const emojis = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
   let cards = [];
   let flippedCards = [];
   let moves = 0;
@@ -84,10 +87,9 @@
     document.getElementById('moves').textContent = moves;
     flippedCards = [];
     isLocked = false;
-
     cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
 
-    cards.forEach((emoji, index) => {
+    cards.forEach((emoji,index)=>{
       const card = document.createElement('div');
       card.classList.add('card');
       card.dataset.emoji = emoji;
@@ -98,44 +100,41 @@
     });
   }
 
-  function flipCard() {
-    if (isLocked) return;
-    if (this.classList.contains('flipped') || this.classList.contains('matched')) return;
-
+  function flipCard(){
+    if(isLocked) return;
+    if(this.classList.contains('flipped')||this.classList.contains('matched')) return;
     this.classList.add('flipped');
     flippedCards.push(this);
-
-    if (flippedCards.length === 2) {
+    if(flippedCards.length===2){
       moves++;
       document.getElementById('moves').textContent = moves;
       checkMatch();
     }
   }
 
-  function checkMatch() {
+  function checkMatch(){
     isLocked = true;
-    const [card1, card2] = flippedCards;
-
-    if (card1.dataset.emoji === card2.dataset.emoji) {
-      card1.classList.add('matched');
-      card2.classList.add('matched');
-      flippedCards = [];
-      isLocked = false;
+    const [c1,c2] = flippedCards;
+    if(c1.dataset.emoji===c2.dataset.emoji){
+      c1.classList.add('matched');
+      c2.classList.add('matched');
+      flippedCards=[];
+      isLocked=false;
       checkWin();
-    } else {
-      setTimeout(() => {
-        card1.classList.remove('flipped');
-        card2.classList.remove('flipped');
-        flippedCards = [];
-        isLocked = false;
-      }, 800);
+    }else{
+      setTimeout(()=>{
+        c1.classList.remove('flipped');
+        c2.classList.remove('flipped');
+        flippedCards=[];
+        isLocked=false;
+      },800);
     }
   }
 
-  function checkWin() {
+  function checkWin(){
     const matched = document.querySelectorAll('.matched');
-    if (matched.length === cards.length) {
-      setTimeout(() => alert(`クリア！合計 ${moves} 回で揃いました！`), 300);
+    if(matched.length===cards.length){
+      setTimeout(()=>alert(`クリア！合計 ${moves} 回で揃いました！`),300);
     }
   }
 
